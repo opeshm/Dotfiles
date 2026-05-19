@@ -98,3 +98,8 @@ OPENCLAW_COMPRETION_PATH="/home/opes/.openclaw/completions/openclaw.bash"
 if [ -f $OPENCLAW_COMPRETION_PATH ]; then
   source $OPENCLAW_COMPRETION_PATH
 fi
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/opes/.lmstudio/bin"
+# End of LM Studio CLI section
+

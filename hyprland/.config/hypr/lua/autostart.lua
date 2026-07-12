@@ -1,0 +1,10 @@
+return function(programs)
+    hl.on("hyprland.start", function()
+        hl.exec_cmd("/usr/lib/pam_kwallet_init")
+        hl.exec_cmd("nm-applet")
+        hl.exec_cmd("systemctl --user start hyprpolkitagent")
+        hl.exec_cmd("waybar & hyprpaper")
+        hl.exec_cmd("swaync")
+        hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/startup.sh")
+    end)
+end

@@ -103,3 +103,7 @@ fi
 export PATH="$PATH:/home/opes/.lmstudio/bin"
 # End of LM Studio CLI section
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/opes/.local/bin:$PATH"

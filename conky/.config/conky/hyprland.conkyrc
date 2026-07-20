@@ -1,0 +1,109 @@
+--[[
+#========================================================================
+# Hyprland Wayland Conky Config
+# Theme: Catppuccin Mocha
+# Features: Large clock, Cairo global CPU/RAM rings, 32-core CPU graphs, top processes
+#========================================================================
+]]
+
+
+conky.config = {
+    -- Window Settings (using XWayland for Cairo surface compatibility on Conky < 1.23.0)
+    out_to_wayland = false,
+    out_to_x = true,
+    own_window = true,
+    own_window_type = 'desktop',          -- 'desktop' integrates it into the background
+    own_window_transparent = false,
+    own_window_argb_visual = true,
+    own_window_argb_value = 160,          -- Semi-transparent background
+    own_window_colour = '#1e1e2e',        -- Catppuccin Mocha Base
+    own_window_title = 'hyprland_conky',
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+
+    -- Performance and Tuning
+    background = true,
+    update_interval = 1.0,
+    cpu_avg_samples = 2,
+    net_avg_samples = 2,
+    double_buffer = true,
+    no_buffers = true,
+    text_buffer_size = 2048,
+
+    -- Placement and Sizing
+    alignment = 'top_right',
+    gap_x = 40,
+    gap_y = 60,
+    minimum_width = 380,
+    maximum_width = 380,
+    minimum_height = 680,
+
+    -- Margins and Drawing Details
+    border_inner_margin = 15,
+    border_outer_margin = 0,
+    border_width = 0,
+    draw_borders = false,
+    draw_graph_borders = false,
+    draw_shades = false,
+    draw_outline = false,
+
+    -- Fonts and Encoding
+    use_xft = true,
+    font = 'Ubuntu:size=10',
+    xftalpha = 1.0,
+    override_utf8_locale = true,
+    uppercase = false,
+
+    -- Colors (Catppuccin Mocha Palette)
+    color0 = '#f5c2e7', -- Pink (Accent Titles)
+    color1 = '#cdd6f4', -- Text (White/Grey)
+    color2 = '#a6adc8', -- Subtext/Labels
+    color3 = '#89b4fa', -- Blue (CPU elements / start of graphs)
+    color4 = '#cba6f7', -- Mauve (RAM elements / end of graphs)
+    color5 = '#45475a', -- Surface 2 (Borders & dividers)
+
+    -- Load Lua Cairo script for rings
+    lua_load = '/home/opes/.config/conky/cairo_rings.lua',
+    lua_draw_hook_pre = 'conky_draw_gauges',
+};
+
+conky.text = [[
+# 1. Large Clock and Date (Lua circular rings draw underneath this voffset)
+${alignc}${color0}${font Ubuntu:weight=bold:size=38}${time %H:%M}${font}
+${voffset 4}${alignc}${color1}${font Ubuntu:size=12}${time %A, %d %B %Y}${font}
+#
+# 2. Skip space for the Lua Cairo rings (radius 45, drawn at Y=190, covers ~145-235)
+${voffset 145}
+#
+# 3. System General Information
+${goto 0}${color2}Uptime: ${color1}${uptime_short}${alignr}${color2}Load: ${color1}${loadavg 1} ${loadavg 2} ${loadavg 3}
+#
+# 4. CPU Cores Grid (arranged in 4 columns for 32 cores - using graphs instead of bars)
+${voffset 15}
+${color0}${font Ubuntu:weight=bold:size=10}CPU CORES (32 CORES)${font} ${color5}${hr 2}
+${voffset 5}
+${goto 0}${color2}01: ${cpugraph cpu1 12,45 89b4fa cba6f7}${goto 90}${color2}09: ${cpugraph cpu9 12,45 89b4fa cba6f7}${goto 180}${color2}17: ${cpugraph cpu17 12,45 89b4fa cba6f7}${goto 270}${color2}25: ${cpugraph cpu25 12,45 89b4fa cba6f7}
+${goto 0}${color2}02: ${cpugraph cpu2 12,45 89b4fa cba6f7}${goto 90}${color2}10: ${cpugraph cpu10 12,45 89b4fa cba6f7}${goto 180}${color2}18: ${cpugraph cpu18 12,45 89b4fa cba6f7}${goto 270}${color2}26: ${cpugraph cpu26 12,45 89b4fa cba6f7}
+${goto 0}${color2}03: ${cpugraph cpu3 12,45 89b4fa cba6f7}${goto 90}${color2}11: ${cpugraph cpu11 12,45 89b4fa cba6f7}${goto 180}${color2}19: ${cpugraph cpu19 12,45 89b4fa cba6f7}${goto 270}${color2}27: ${cpugraph cpu27 12,45 89b4fa cba6f7}
+${goto 0}${color2}04: ${cpugraph cpu4 12,45 89b4fa cba6f7}${goto 90}${color2}12: ${cpugraph cpu12 12,45 89b4fa cba6f7}${goto 180}${color2}20: ${cpugraph cpu20 12,45 89b4fa cba6f7}${goto 270}${color2}28: ${cpugraph cpu28 12,45 89b4fa cba6f7}
+${goto 0}${color2}05: ${cpugraph cpu5 12,45 89b4fa cba6f7}${goto 90}${color2}13: ${cpugraph cpu13 12,45 89b4fa cba6f7}${goto 180}${color2}21: ${cpugraph cpu21 12,45 89b4fa cba6f7}${goto 270}${color2}29: ${cpugraph cpu29 12,45 89b4fa cba6f7}
+${goto 0}${color2}06: ${cpugraph cpu6 12,45 89b4fa cba6f7}${goto 90}${color2}14: ${cpugraph cpu14 12,45 89b4fa cba6f7}${goto 180}${color2}22: ${cpugraph cpu22 12,45 89b4fa cba6f7}${goto 270}${color2}30: ${cpugraph cpu30 12,45 89b4fa cba6f7}
+${goto 0}${color2}07: ${cpugraph cpu7 12,45 89b4fa cba6f7}${goto 90}${color2}15: ${cpugraph cpu15 12,45 89b4fa cba6f7}${goto 180}${color2}23: ${cpugraph cpu23 12,45 89b4fa cba6f7}${goto 270}${color2}31: ${cpugraph cpu31 12,45 89b4fa cba6f7}
+${goto 0}${color2}08: ${cpugraph cpu8 12,45 89b4fa cba6f7}${goto 90}${color2}16: ${cpugraph cpu16 12,45 89b4fa cba6f7}${goto 180}${color2}24: ${cpugraph cpu24 12,45 89b4fa cba6f7}${goto 270}${color2}32: ${cpugraph cpu32 12,45 89b4fa cba6f7}
+#
+# 5. Memory Information (Using circular rings from Lua as main indicator)
+${voffset 15}
+${color0}${font Ubuntu:weight=bold:size=10}MEMORY INFORMATION${font} ${color5}${hr 2}
+${voffset 5}
+${goto 0}${color2}RAM: ${color1}${mem} / ${memmax}${alignr}${color2}Swap: ${color1}${swap} / ${swapmax}
+#
+# 6. Top Processes list
+${voffset 15}
+${color0}${font Ubuntu:weight=bold:size=10}TOP PROCESSES${font} ${color5}${hr 2}
+${voffset 5}
+${goto 0}${color2}Name${goto 160}PID${goto 230}CPU%${alignr}MEM%
+${color5}${hr 1}
+${goto 0}${color1}${top name 1}${goto 150}${top pid 1}${goto 225}${top cpu 1}%${alignr}${top mem 1}%
+${goto 0}${color1}${top name 2}${goto 150}${top pid 2}${goto 225}${top cpu 2}%${alignr}${top mem 2}%
+${goto 0}${color1}${top name 3}${goto 150}${top pid 3}${goto 225}${top cpu 3}%${alignr}${top mem 3}%
+${goto 0}${color1}${top name 4}${goto 150}${top pid 4}${goto 225}${top cpu 4}%${alignr}${top mem 4}%
+]];

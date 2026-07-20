@@ -48,8 +48,13 @@ hl.window_rule({
 
 hl.window_rule({
     name = "conky-below",
-    match = { class = "^[Cc]onky$" },
+    --match = { class = "^[Cc]onky$" },
+    match = { class = "^(conky)$" },
     float = true,
     pin = true,
+    no_shadow =  true,
+    no_anim = true,
     no_focus = true,
+    keep_aspect_ratio = true,
+    no_initial_focus = true,
 })

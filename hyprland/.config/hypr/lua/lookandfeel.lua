@@ -39,7 +39,7 @@ hl.config({
     dwindle = {
         force_split                  = 0,
         preserve_split               = false,
-        smart_split                  = false,
+        smart_split                  = true,
         smart_resizing               = true,
         permanent_direction_override = false,
         special_scale_factor         = 1,

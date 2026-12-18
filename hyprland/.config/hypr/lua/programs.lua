@@ -3,7 +3,8 @@ local programs = {
     terminal = "kitty",
     --fileManager = "dolphin",
     fileManager = "nemo",
-    menu = "wofi --show drun",
+    --menu = "wofi --show drun",
+    menu = "rofi -show drun",
     --webBrowser = "brave",
     webBrowser = "vivaldi"
 }

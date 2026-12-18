@@ -1,6 +1,13 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 
 hl.window_rule({
+    name = "Plarium-RAID",
+    match = {title = "^Plarium.*" },
+    float = true,
+    center = true
+})
+
+hl.window_rule({
     name = "suppress-maximize-events",
     match = { class = ".*" },
     suppress_event = "maximize",
@@ -58,3 +65,25 @@ hl.window_rule({
     keep_aspect_ratio = true,
     no_initial_focus = true,
 })
+
+hl.window_rule({
+    name = "floating-terminal",
+    match = { class = "^floating-terminal$" },
+    float = true,
+    size = "750 500",
+    center = true,
+})
+
+hl.window_rule({
+    name = "wifi-popup",
+    match = { class = "^wifi-popup$" },
+    float = true,
+    size = "520 420",
+    center = true,
+})
+
+
+
+
+
+

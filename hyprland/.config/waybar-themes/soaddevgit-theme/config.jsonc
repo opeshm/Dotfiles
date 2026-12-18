@@ -31,7 +31,7 @@
   /* === Modules Left === */
   "custom/archicon": {
     "format": "",
-    "on-click": "wofi --show drun",
+    "on-click": "rofi -show drun",
     "tooltip": false
   },
   "clock": {
@@ -125,12 +125,16 @@
     "tooltip-format": "Brightness: {percent}%"
   },
   "network": {
-    "format": "{ifname}",
+    "format-wifi": "{essid} ",
     "format-ethernet": "{ifname} 󰈀",
-    "format-disconnected": " ",
-    "tooltip-format": " {ifname} via {gwaddr}",
-    "tooltip-format-ethernet": " {ifname} {ipaddr}/{cidr}",
-    "tooltip-format-disconnected": "Disconnected",
+    "format-linked": "{ifname} (No IP) 󰈀",
+    "format-disconnected": "Desconectado 󰤮",
+    "tooltip-format": "Interfaz: {ifname}\nGateway: {gwaddr}",
+    "tooltip-format-wifi": "Red: {essid} ({signalStrength}%)\nFrecuencia: {frequency}MHz\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-ethernet": "Interfaz: {ifname}\nIP: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-disconnected": "Sin conexión",
+    "on-click": "~/.config/waybar/scripts/rofi-wifi-menu.sh",
+    "on-click-right": "kitty --class floating-terminal -e nmtui",
     "max-length": 50
   },
   "battery": {

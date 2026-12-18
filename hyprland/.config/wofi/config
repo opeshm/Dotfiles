@@ -1,0 +1,24 @@
+# Wofi Configuration
+# General & Geometry
+show=drun
+prompt=Search applications...
+width=520
+height=400
+location=center
+orientation=vertical
+halign=fill
+valign=top
+
+# Display & Layout
+allow_images=true
+image_size=28
+columns=1
+lines=7
+hide_scroll=true
+no_actions=true
+term=kitty
+
+# Matching & Search
+insensitive=true
+matching=fuzzy
+filter_rate=100

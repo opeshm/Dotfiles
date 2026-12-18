@@ -1,75 +1,91 @@
+/* ==========================================================================
+   Wofi - Modern Catppuccin Mocha Theme
+   ========================================================================== */
+
 * {
-  border: none;
-  font-family: "JetbrainsMono Nerd Font";
-  font-size: 15px;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", sans-serif;
+  font-size: 14px;
   outline: none;
+  border: none;
 }
 
 window {
   margin: 0px;
-  padding: 10px;
-  border: 2px solid #89B4FA;
-  border-radius: 14px;
-  background: rgba(34, 36, 54, 0.92);
+  padding: 12px;
+  background-color: rgba(30, 30, 46, 0.94);
+  border: 2px solid #89b4fa;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 #outer-box {
   margin: 0px;
-  padding: 8px;
-  border-radius: 12px;
-  background: rgba(22, 19, 32, 0.86);
+  padding: 4px;
+  background-color: transparent;
 }
 
+/* --- Search Input Box --- */
 #input {
-  margin: 0px 0px 8px 0px;
-  padding: 8px 12px;
-  border: 1px solid rgba(137, 180, 250, 0.55);
+  margin: 0px 0px 10px 0px;
+  padding: 10px 14px;
   border-radius: 10px;
-  color: #B5E8E0;
-  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #45475a;
+  color: #cdd6f4;
+  background-color: #181825;
 }
 
 #input:focus {
-  border-color: #ABE9B3;
+  border-color: #cba6f7;
+  box-shadow: 0 0 6px rgba(203, 166, 247, 0.4);
 }
 
+#input image {
+  color: #a6adc8;
+  margin-right: 8px;
+}
+
+/* --- Inner List Container --- */
 #inner-box {
   margin: 0px;
-  padding: 0px;
-  border-radius: 10px;
-  background: transparent;
+  padding: 4px 0px 0px 0px;
+  background-color: transparent;
 }
 
 #scroll {
   margin: 0px;
   padding: 0px;
-  background: transparent;
+  background-color: transparent;
 }
 
+/* --- Entry Items --- */
 #entry {
-  margin: 3px 0px;
-  padding: 7px 10px;
-  border-radius: 10px;
-  background: transparent;
-}
-
-#entry:selected {
-  background: #89B4FA;
+  margin: 2px 0px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: transparent;
+  transition: all 0.15s ease-in-out;
 }
 
 #entry:hover {
-  background: rgba(171, 233, 179, 0.16);
+  background-color: rgba(69, 71, 90, 0.35);
+}
+
+#entry:selected {
+  background: linear-gradient(90deg, #89b4fa 0%, #b4befe 100%);
 }
 
 #img {
-  margin-right: 10px;
+  margin-right: 12px;
+  background-color: transparent;
 }
 
 #text {
   margin: 0px;
-  color: #B5E8E0;
+  color: #cdd6f4;
+  background-color: transparent;
 }
 
 #entry:selected #text {
-  color: #161320;
+  color: #11111b;
+  font-weight: bold;
 }
